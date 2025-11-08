@@ -46,6 +46,11 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', vercel: !!process.env.VERCEL })
 })
 
+// Raíz del dominio: devuelve un mensaje amigable
+app.get('/', (req, res) => {
+  res.status(200).send('Puntos Ecológicos API está funcionando. Revisa /api/health, /api/players, /api/scores, /api/leaderboard')
+})
+
 app.get('/api/leaderboard', async (req, res) => {
   const limit = Number(req.query.limit || 10)
   try {
